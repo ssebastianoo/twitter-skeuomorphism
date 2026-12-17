@@ -15,6 +15,24 @@ A Chrome extension that reskins **twitter.com** in the glossy, skeuomorphic styl
 - **Always light:** the theme stays light even when X is set to dark mode.
 - **Toggle:** the toolbar popup has an iOS-style UISwitch that turns the theme on or off instantly.
 
+## Screenshots
+
+**Profile** — nav bar with an arrow-shaped Back button, silver buttons and a segmented control for the profile tabs.
+
+![Profile page](assets/screenshots/profile.png)
+
+**Profile timeline** — tweets as white table cells under the sticky nav bar and segmented control.
+
+![Profile timeline](assets/screenshots/timeline.png)
+
+**Tweet** — the detail view with a glossy Reply button and grouped sidebar sections.
+
+![Tweet detail](assets/screenshots/tweet.png)
+
+**Popup** — the on/off switch.
+
+<img src="assets/screenshots/popup.png" width="280" alt="Extension popup with an iOS 6 style switch">
+
 ## Install
 
 1. Open `chrome://extensions` and enable **Developer mode**.
