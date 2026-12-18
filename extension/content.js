@@ -26,4 +26,23 @@
 
   // X rewrites <html> attributes while booting/navigating; keep our class in place.
   new MutationObserver(apply).observe(root, { attributes: true, attributeFilter: ["class"] });
+
+  // Blue cell-selection flash on a plain click of a timeline cell.
+  // Skipped when the click ends a text selection or lands on something interactive.
+  const INTERACTIVE = "a[href], button, [role='button'], [role='link'], video, img, input, textarea, [contenteditable='true']";
+  document.addEventListener(
+    "click",
+    (e) => {
+      if (!enabled || e.button !== 0) return;
+      const cell = e.target.closest?.("main [role='article']");
+      if (!cell) return;
+      const hit = e.target.closest(INTERACTIVE);
+      if (hit && cell.contains(hit) && hit !== cell) return;
+      const sel = window.getSelection();
+      if (sel && !sel.isCollapsed && sel.toString().trim()) return;
+      cell.classList.add("ios6-selected");
+      setTimeout(() => cell.classList.remove("ios6-selected"), 350);
+    },
+    true
+  );
 })();
