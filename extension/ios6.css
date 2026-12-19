@@ -603,6 +603,13 @@ html.ios6 main [role="article"] {
   box-shadow: inset 0 1px 0 #ffffff;
 }
 
+/* Thread parents: X draws a connector line from the avatar down into the next
+   post. Drop the separator and the grey fade so the two read as one block. */
+html.ios6 main [role="article"]:has(> article > div > div > span[aria-hidden="true"].flex-1.w-0\.5) {
+  border-bottom-color: transparent !important;
+  background: #ffffff;
+}
+
 /* Clicking a cell flashes the classic blue selection gradient.
    The class is added by content.js only on a plain click (not while selecting text). */
 html.ios6 main [role="article"].ios6-selected {
