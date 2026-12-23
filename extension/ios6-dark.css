@@ -1,0 +1,362 @@
+/* ==========================================================================
+   iOS 6 for X — dark theme
+   Active when content.js adds .ios6-dark next to .ios6 on <html>.
+   ios6.css owns every selector; this file only swaps what they are made of:
+     1. Materials    – black glass bars, graphite buttons, charcoal cells.
+     2. Token layer  – X's own dark-theme tokens plus our overrides.
+   Light still comes from above: raised edges keep a faint highlight, and
+   engraved text flips from a white lip below to a black one above.
+   ========================================================================== */
+
+/* -------------------------------------------------------------------------
+   1. MATERIALS
+   ------------------------------------------------------------------------- */
+html.ios6.ios6-dark {
+  /* UIBarStyleBlack */
+  --i6-nav: linear-gradient(to bottom, #6a6e75 0%, #3d4046 50%, #2b2d32 50.01%, #1b1c20 100%);
+  --i6-nav-border: #000000;
+  --i6-nav-text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.8);
+  --i6-nav-hi: rgba(255, 255, 255, 0.24);
+
+  --i6-barbtn: linear-gradient(to bottom, #6f747c 0%, #494d54 50%, #383b41 50.01%, #2a2c31 100%);
+  --i6-barbtn-pressed: linear-gradient(to bottom, #17181b 0%, #1e2024 50%, #191a1d 50.01%, #222428 100%);
+  --i6-barbtn-border: rgba(0, 0, 0, 0.85);
+  --i6-barbtn-hi: rgba(255, 255, 255, 0.2);
+  --i6-barbtn-etch: rgba(255, 255, 255, 0.12);
+
+  /* Glossy blue, a shade deeper so it doesn't glare */
+  --i6-blue: linear-gradient(to bottom, #5d9fe6 0%, #327fd8 50%, #1f6bc8 50.01%, #1a5cb0 100%);
+  --i6-blue-pressed: linear-gradient(to bottom, #1c4f92 0%, #184685 50%, #133c75 50.01%, #11366a 100%);
+  --i6-blue-border: #07172e;
+  --i6-select: linear-gradient(to bottom, #0a78d6 0%, #0450bd 100%);
+
+  /* Silver becomes graphite */
+  --i6-silver: linear-gradient(to bottom, #63676f 0%, #4b4f56 50%, #3e4147 50.01%, #33363b 100%);
+  --i6-silver-pressed: linear-gradient(to bottom, #1f2124 0%, #2a2c30 100%);
+  --i6-silver-border: #0b0c0e;
+  --i6-silver-text: #eceef1;
+  --i6-silver-hi: rgba(255, 255, 255, 0.2);
+
+  /* Pinstripes and linen */
+  --i6-pinstripe: repeating-linear-gradient(90deg, #191a1d 0 5px, #1e2023 5px 7px);
+  --i6-canvas: #191a1d;
+  --i6-linen-base: #24262a;
+
+  /* Cells */
+  --i6-main-border: #000000;
+  --i6-rail-edge: #000000;
+  --i6-emboss: 0 -1px 0 rgba(0, 0, 0, 0.6);
+  --i6-etch: rgba(255, 255, 255, 0.08);
+  --i6-cell: #26282c;
+  /* Fixed-length falloff: a percentage one flattens out on tall posts. Its foot
+     stays clear of black so the column's black edge reads as one solid bar. */
+  --i6-cell-grad: linear-gradient(to bottom, #26282c 0, #26282c calc(100% - 110px), #17181b 100%);
+  --i6-cell-hi: rgba(255, 255, 255, 0.1);
+  /* Groove between posts: black line, then a lit lip. Both belong to the upper
+     cell, so thread parents can drop them and leave the connector unbroken. */
+  --i6-cell-lines: inset 0 -1px 0 #000000;
+  --i6-cell-border: #34363b;
+  --i6-row-sep: #121316;
+  --i6-composer: linear-gradient(to bottom, #35383d, #2c2e33);
+  --i6-composer-border: #0e0f11;
+  --i6-sheet: linear-gradient(to bottom, #2b2d32, #1f2124);
+  --i6-engagement: #8b929c;
+  --i6-avatar-ring: rgba(0, 0, 0, 0.6);
+
+  /* Search bars and text fields */
+  --i6-searchbar: linear-gradient(to bottom, #4a4d54 0%, #2c2e33 100%);
+  --i6-searchbar-border: #08090a;
+  --i6-searchbar-top: #08090a;
+  --i6-searchbar-hi: rgba(255, 255, 255, 0.12);
+  --i6-searchbar-icon: #c3c8cf;
+  --i6-field: #16171a;
+  --i6-field-border: #050506;
+  --i6-field-inset: inset 0 1px 3px rgba(0, 0, 0, 0.8);
+  --i6-field-etch: rgba(255, 255, 255, 0.14);
+
+  /* Grouped tables, popovers, scrollbars */
+  --i6-group-border: #08090a;
+  --i6-group-head: linear-gradient(to bottom, #3b3e44, #303237);
+  --i6-group-head-border: #141518;
+  --i6-popover-frame: #101114;
+  --i6-popover-edge: #000000;
+  --i6-scroll-thumb: rgba(255, 255, 255, 0.35);
+
+  /* Text */
+  --i6-text: #eceef1;
+  --i6-text-2: #9ba2ac;
+  --i6-link: #6fb1f5;
+  --i6-group-header: #c3cad4;
+}
+
+/* -------------------------------------------------------------------------
+   2. TOKEN LAYER — X's dark-theme values (extracted from x.com), whichever
+      theme X itself is set to, followed by our semantic overrides.
+   ------------------------------------------------------------------------- */
+html.ios6.ios6-dark,
+html.ios6.ios6-dark [data-theme],
+html.ios6.ios6-dark .dark-theme,
+html.ios6.ios6-dark .light-theme {
+  color-scheme: dark !important;
+
+  --x-blue-000: #02113d !important;
+  --x-blue-050: #00154a !important;
+  --x-blue-100: #003886 !important;
+  --x-blue-200: #005ac2 !important;
+  --x-blue-300: #006fd6 !important;
+  --x-blue-400: #0083eb !important;
+  --x-blue-500: #1d9bf0 !important;
+  --x-blue-600: #43b3f6 !important;
+  --x-blue-700: #6bc9fb !important;
+  --x-blue-800: #97e3ff !important;
+  --x-blue-900: #bff2ff !important;
+  --x-blue-1000: #d7f6ff !important;
+  --x-blue-1100: #eafaff !important;
+  --x-green-000: #002218 !important;
+  --x-green-050: #00251a !important;
+  --x-green-100: #004329 !important;
+  --x-green-200: #00613d !important;
+  --x-green-300: #007e50 !important;
+  --x-green-400: #009c64 !important;
+  --x-green-500: #00ba7c !important;
+  --x-green-600: #31c88e !important;
+  --x-green-700: #61d6a3 !important;
+  --x-green-800: #92e3bf !important;
+  --x-green-900: #c2f1dc !important;
+  --x-green-1000: #dbf8eb !important;
+  --x-green-1100: #edfff9 !important;
+  --x-red-000: #3d0105 !important;
+  --x-red-050: #440004 !important;
+  --x-red-100: #67070f !important;
+  --x-red-200: #8a0d20 !important;
+  --x-red-300: #ae1425 !important;
+  --x-red-400: #d11a28 !important;
+  --x-red-500: #f4212e !important;
+  --x-red-600: #f64b5c !important;
+  --x-red-700: #f87580 !important;
+  --x-red-800: #fb9fa8 !important;
+  --x-red-900: #fdc9ce !important;
+  --x-red-1000: #fedee3 !important;
+  --x-red-1100: #fff0f1 !important;
+  --x-orange-000: #3c1201 !important;
+  --x-orange-050: #491600 !important;
+  --x-orange-100: #692100 !important;
+  --x-orange-200: #892b00 !important;
+  --x-orange-300: #b04500 !important;
+  --x-orange-400: #d86000 !important;
+  --x-orange-500: #ff7a00 !important;
+  --x-orange-600: #ff9331 !important;
+  --x-orange-700: #ffad61 !important;
+  --x-orange-800: #ffc692 !important;
+  --x-orange-900: #ffe0c2 !important;
+  --x-orange-1000: #ffeddb !important;
+  --x-orange-1100: #fef5ec !important;
+  --x-yellow-000: #3d1e02 !important;
+  --x-yellow-050: #482300 !important;
+  --x-yellow-100: #6f3e00 !important;
+  --x-yellow-200: #955900 !important;
+  --x-yellow-300: #b88200 !important;
+  --x-yellow-400: #dcab00 !important;
+  --x-yellow-500: #ffd400 !important;
+  --x-yellow-600: #ffe042 !important;
+  --x-yellow-700: #ffeb6b !important;
+  --x-yellow-800: #fff595 !important;
+  --x-yellow-900: #fffec0 !important;
+  --x-yellow-1000: #fffed7 !important;
+  --x-yellow-1100: #fffdea !important;
+  --x-purple-000: #160634 !important;
+  --x-purple-050: #19004a !important;
+  --x-purple-100: #2c116e !important;
+  --x-purple-200: #3f2292 !important;
+  --x-purple-300: #5234b7 !important;
+  --x-purple-400: #6545db !important;
+  --x-purple-500: #7856ff !important;
+  --x-purple-600: #9276ff !important;
+  --x-purple-700: #ac97ff !important;
+  --x-purple-800: #c5b7ff !important;
+  --x-purple-900: #dfd8ff !important;
+  --x-purple-1000: #ece8ff !important;
+  --x-purple-1100: #f5f3ff !important;
+  --x-plum-000: #2d032d !important;
+  --x-plum-050: #340035 !important;
+  --x-plum-100: #520b53 !important;
+  --x-plum-200: #701671 !important;
+  --x-plum-300: #8d2090 !important;
+  --x-plum-400: #ab2bae !important;
+  --x-plum-500: #c936cc !important;
+  --x-plum-600: #d45cd6 !important;
+  --x-plum-700: #df82e0 !important;
+  --x-plum-800: #e9a7eb !important;
+  --x-plum-900: #f4cdf5 !important;
+  --x-plum-1000: #fae0fa !important;
+  --x-plum-1100: #ffefff !important;
+  --x-magenta-000: #37011c !important;
+  --x-magenta-050: #3f001f !important;
+  --x-magenta-100: #640533 !important;
+  --x-magenta-200: #890a46 !important;
+  --x-magenta-300: #af0e5a !important;
+  --x-magenta-400: #d4136d !important;
+  --x-magenta-500: #f91880 !important;
+  --x-magenta-600: #fa4498 !important;
+  --x-magenta-700: #fb70b0 !important;
+  --x-magenta-800: #fd9bc9 !important;
+  --x-magenta-900: #fec7e1 !important;
+  --x-magenta-1000: #ffdded !important;
+  --x-magenta-1100: #fff1f8 !important;
+  --x-teal-000: #022023 !important;
+  --x-teal-050: #002225 !important;
+  --x-teal-100: #003e42 !important;
+  --x-teal-200: #005a5f !important;
+  --x-teal-300: #00777c !important;
+  --x-teal-400: #009399 !important;
+  --x-teal-500: #00afb6 !important;
+  --x-teal-600: #00c9d1 !important;
+  --x-teal-700: #3cd6dd !important;
+  --x-teal-800: #78e4e8 !important;
+  --x-teal-900: #b3f1f4 !important;
+  --x-teal-1000: #d1f8fa !important;
+  --x-teal-1100: #e9feff !important;
+  --x-bg-primary: var(--x-black) !important;
+  --x-bg-secondary: var(--x-neutral-1000) !important;
+  --x-bg-tertiary: var(--x-neutral-900) !important;
+  --x-bg-quaternary: var(--x-white-04) !important;
+  --x-bg-modal: var(--x-neutral-1000) !important;
+  --x-bg-sheets: var(--x-neutral-1000) !important;
+  --x-bg-inputs: var(--x-white-08) !important;
+  --x-bg-transparent: transparent !important;
+  --x-bg-destructive: var(--x-red-050) !important;
+  --x-bg-success: var(--x-green-000) !important;
+  --x-bg-info: var(--x-blue-000) !important;
+  --x-bg-warning: var(--x-yellow-000) !important;
+  --x-bg-subscribe: var(--x-plum-050) !important;
+  --x-fg-primary: var(--x-white) !important;
+  --x-fg-secondary: var(--x-neutral-400) !important;
+  --x-fg-tertiary: var(--x-neutral-700) !important;
+  --x-fg-inverted: var(--x-black) !important;
+  --x-fg-on-color: var(--x-white) !important;
+  --x-fg-on-brand: var(--x-fg-on-color) !important;
+  --x-fg-brand: var(--x-blue-500) !important;
+  --x-fg-destructive: var(--x-red-500) !important;
+  --x-fg-success: var(--x-green-500) !important;
+  --x-fg-warning: var(--x-yellow-500) !important;
+  --x-fg-subscribe: var(--x-plum-500) !important;
+  --x-border-normal: var(--x-white-15) !important;
+  --x-border-divider: var(--x-white-20) !important;
+  --x-border-hover: var(--x-white-20) !important;
+  --x-border-active: var(--x-white-30) !important;
+  --x-border-media: var(--x-white-04) !important;
+  --x-border-elevated: #fff3 !important;
+  --x-border-destructive: var(--x-red-500) !important;
+  --x-border-destructive-light: var(--x-red-100) !important;
+  --x-btn-primary: var(--x-white) !important;
+  --x-btn-primary-hover: var(--x-white-80) !important;
+  --x-btn-primary-pressed: var(--x-white-70) !important;
+  --x-btn-secondary: var(--x-neutral-900) !important;
+  --x-btn-secondary-hover: var(--x-neutral-800) !important;
+  --x-btn-secondary-pressed: var(--x-neutral-700) !important;
+  --x-btn-tertiary: var(--x-white-10) !important;
+  --x-btn-tertiary-hover: var(--x-white-15) !important;
+  --x-btn-tertiary-pressed: var(--x-white-20) !important;
+  --x-btn-ghost-hover: var(--x-white-08) !important;
+  --x-btn-ghost-pressed: var(--x-white-15) !important;
+  --x-btn-inverted: var(--x-black) !important;
+  --x-btn-inverted-hover: var(--x-black-90) !important;
+  --x-btn-inverted-pressed: var(--x-black-80) !important;
+  --x-btn-brand: var(--x-blue-500) !important;
+  --x-btn-brand-hover: var(--x-blue-600) !important;
+  --x-btn-brand-pressed: var(--x-blue-700) !important;
+  --x-btn-destructive: var(--x-red-500) !important;
+  --x-btn-destructive-hover: var(--x-red-600) !important;
+  --x-btn-destructive-pressed: var(--x-red-700) !important;
+  --x-hover-subtle: var(--x-white-08) !important;
+  --x-hover-faint: var(--x-white-03) !important;
+  --x-skeleton-shimmer: var(--x-white-06) !important;
+  --x-overlay-normal: var(--x-black-40) !important;
+  --x-overlay-strong: var(--x-black-80) !important;
+  --x-toast-bg: #2229 !important;
+  --x-tooltip-bg: var(--x-neutral-300) !important;
+  --x-tooltip-fg: var(--x-black) !important;
+  --x-segmented-control-thumb: var(--x-white-15) !important;
+  --x-shadow-sm: 0 1px 2px #0000001a !important;
+  --x-shadow-md: 0 4px 12px #00000026 !important;
+  --x-shadow-lg: 0 8px 24px #0003 !important;
+  --x-shadow-toast: 0 8px 32px #00000059 !important;
+  --x-shadow-popup: 0 4px 20px #0006 !important;
+  --x-ring: var(--x-fg-primary) !important;
+  --x-fg-alpha-00: #fff0 !important;
+  --x-fg-alpha-01: #ffffff03 !important;
+  --x-fg-alpha-02: #ffffff05 !important;
+  --x-fg-alpha-03: #ffffff08 !important;
+  --x-fg-alpha-04: #ffffff0a !important;
+  --x-fg-alpha-05: #ffffff0d !important;
+  --x-fg-alpha-06: #ffffff0f !important;
+  --x-fg-alpha-07: #ffffff12 !important;
+  --x-fg-alpha-08: #ffffff14 !important;
+  --x-fg-alpha-09: #ffffff17 !important;
+  --x-fg-alpha-10: #ffffff1a !important;
+  --x-fg-alpha-15: #ffffff26 !important;
+  --x-fg-alpha-20: #fff3 !important;
+  --x-fg-alpha-30: #ffffff4d !important;
+  --x-fg-alpha-40: #fff6 !important;
+  --x-fg-alpha-50: #ffffff80 !important;
+  --x-fg-alpha-60: #fff9 !important;
+  --x-fg-alpha-70: #ffffffb3 !important;
+  --x-fg-alpha-80: #fffc !important;
+  --x-fg-alpha-85: #ffffffd9 !important;
+  --x-fg-alpha-90: #ffffffe6 !important;
+  --x-fg-alpha-95: #fffffff2 !important;
+  --x-fg-alpha-100: #fff !important;
+  --x-bg-alpha-00: #0000 !important;
+  --x-bg-alpha-01: #00000003 !important;
+  --x-bg-alpha-02: #00000005 !important;
+  --x-bg-alpha-03: #00000008 !important;
+  --x-bg-alpha-04: #0000000a !important;
+  --x-bg-alpha-05: #0000000d !important;
+  --x-bg-alpha-06: #0000000f !important;
+  --x-bg-alpha-07: #00000012 !important;
+  --x-bg-alpha-08: #00000014 !important;
+  --x-bg-alpha-09: #00000017 !important;
+  --x-bg-alpha-10: #0000001a !important;
+  --x-bg-alpha-15: #00000026 !important;
+  --x-bg-alpha-20: #0003 !important;
+  --x-bg-alpha-30: #0000004d !important;
+  --x-bg-alpha-40: #0006 !important;
+  --x-bg-alpha-50: #00000080 !important;
+  --x-bg-alpha-60: #0009 !important;
+  --x-bg-alpha-70: #000000b3 !important;
+  --x-bg-alpha-80: #000c !important;
+  --x-bg-alpha-85: #000000d9 !important;
+  --x-bg-alpha-90: #000000e6 !important;
+  --x-bg-alpha-95: #000000f2 !important;
+  --x-bg-alpha-100: #000 !important;
+  --x-btn-tertiary-opaque: color-mix(in srgb, var(--x-white) 10%, var(--x-bg-primary)) !important;
+  --x-btn-tertiary-opaque-hover: color-mix(in srgb, var(--x-white) 15%, var(--x-bg-primary)) !important;
+  --x-btn-tertiary-opaque-pressed: color-mix(in srgb, var(--x-white) 20%, var(--x-bg-primary)) !important;
+
+  /* iOS 6 semantic overrides */
+  --x-bg-primary: #26282c !important;
+  --x-bg-secondary: #2e3035 !important;
+  --x-bg-tertiary: #34373c !important;
+  --x-bg-inputs: #16171a !important;
+  --x-bg-modal: #26282c !important;
+  --x-bg-sheets: #26282c !important;
+  --x-fg-primary: var(--i6-text) !important;
+  --x-fg-secondary: var(--i6-text-2) !important;
+  --x-fg-tertiary: #6e757f !important;
+  --x-fg-brand: var(--i6-link) !important;
+  --x-fg-on-brand: #ffffff !important;
+  --x-brand-subtle: #26374d !important;
+  --x-btn-brand: #1f6bc8 !important;
+  --x-btn-brand-hover: #1a5cb0 !important;
+  --x-btn-brand-pressed: #133c75 !important;
+  --x-btn-primary: #1f6bc8 !important;
+  --x-btn-primary-hover: #1a5cb0 !important;
+  --x-btn-primary-pressed: #133c75 !important;
+  --x-border-normal: #3b3e44 !important;
+  --x-border-divider: #17181b !important;
+  --x-hover-subtle: rgba(255, 255, 255, 0.04) !important;
+  --x-hover-faint: rgba(255, 255, 255, 0.025) !important;
+  --x-btn-ghost-hover: rgba(255, 255, 255, 0.08) !important;
+  --x-shadow-popup: 0 6px 30px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(0, 0, 0, 0.6) !important;
+  --x-ring: #5aa5f5 !important;
+}
